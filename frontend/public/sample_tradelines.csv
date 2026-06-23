@@ -1,0 +1,9 @@
+customer_id,credit_limit,balance,utilization,score_band,monthly_payment
+1001,10000,1000,10,Excellent,300
+1002,10000,2500,25,Good,300
+1003,10000,4500,45,Fair,250
+1004,10000,8000,80,Poor,150
+1005,5000,500,10,Excellent,200
+1006,5000,1500,30,Good,200
+1007,5000,2500,50,Fair,150
+1008,5000,4500,90,Poor,100
