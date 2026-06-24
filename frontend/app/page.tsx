@@ -30,7 +30,19 @@ export default function Home() {
   const { activeSection, scrollToSection } = useSectionNavigation();
 
   return (
-    <div className="flex min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-slate-950 text-zinc-100">
+    <div
+    className={`flex min-h-screen text-zinc-100 transition-all duration-700 bg-gradient-to-br ${
+      utilization <= 20
+        ? "from-zinc-950 via-zinc-900 to-blue-700/40"
+        : utilization <= 40
+        ? "from-zinc-950 via-zinc-900 to-cyan-700/40"
+        : utilization <= 60
+        ? "from-zinc-950 via-zinc-900 to-yellow-700/40"
+        : utilization <= 80
+        ? "from-zinc-950 via-zinc-900 to-orange-700/40"
+        : "from-zinc-950 via-zinc-900 to-red-700/40"
+    }`}
+  >
       <DashboardSidebar
         activeSection={activeSection}
         onNavigate={scrollToSection}
