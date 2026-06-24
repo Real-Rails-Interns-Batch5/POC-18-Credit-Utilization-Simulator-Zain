@@ -34,11 +34,26 @@ export default function DashboardPage() {
 
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.98, y: 16 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.55, ease: "easeInOut" }}
-      className="flex min-h-screen text-zinc-100 transition-all duration-700 bg-gradient-to-br from-zinc-950 via-zinc-900 to-blue-950/40"
-    >
+  initial={{ opacity: 0, scale: 0.98, y: 16 }}
+  animate={{ opacity: 1, scale: 1, y: 0 }}
+  transition={{ duration: 0.55, ease: "easeInOut" }}
+  className="flex min-h-screen text-zinc-100 transition-all duration-700"
+  style={{
+    background: `
+      radial-gradient(
+        circle at top right,
+        rgba(${Math.min(utilization * 2, 255)},120,255,0.15),
+        transparent 40%
+      ),
+      radial-gradient(
+        circle at bottom left,
+        rgba(255,${Math.max(255 - utilization * 2, 50)},120,0.12),
+        transparent 40%
+      ),
+      #020617
+    `,
+  }}
+>
       <DashboardSidebar
         activeSection={activeSection}
         onNavigate={scrollToSection}
